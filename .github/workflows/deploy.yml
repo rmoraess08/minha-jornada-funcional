@@ -1,0 +1,57 @@
+# Publica o site no GitHub Pages a cada push na branch principal.
+# Pré-requisito (uma única vez): Settings → Pages → Source: "GitHub Actions".
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite executar manualmente pela aba Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita dois deploys simultâneos; o mais recente prevalece.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar versão de produção
+        run: npm run build
+        env:
+          # Subcaminho do site: https://USUARIO.github.io/NOME-DO-REPOSITORIO/
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Enviar artefato do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

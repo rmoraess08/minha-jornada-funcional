@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+/*
+ * Variante "on-light": aplica estilos quando o elemento está dentro de um
+ * slide de fundo claro (data-theme="light"). Ex.: text-paper on-light:text-forest
+ */
+@custom-variant on-light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/*
+ * Tokens de design — paleta oficial da Funcional.
+ * Disponíveis como utilitários Tailwind: bg-forest, text-lime, border-lilac/40 etc.
+ */
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta oficial */
+  --color-forest: #0b2426;
+  --color-lime: #f2fe8e;
+  --color-sand: #d4d2b9;
+  --color-lilac: #ccb3f4;
+  --color-sky: #bbdeff;
+  --color-mint: #92cbaa;
+  --color-plum: #b56f94;
+  --color-tangerine: #fcaf5d;
+
+  /* Variações de apoio (derivadas da paleta, usadas para superfícies) */
+  --color-forest-soft: #13383b;
+  --color-forest-line: #24504f;
+  --color-paper: #f4f3ea;
+  --color-paper-deep: #e9e7d6;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-forest font-sans text-paper antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Em fundos claros, o foco usa o verde escuro para manter contraste */
+  [data-theme='light'] :focus-visible {
+    outline-color: var(--color-forest);
+  }
+}
+
+@layer components {
+  /* Rótulo pequeno acima de títulos (ex.: "Atividade 01") */
+  .eyebrow {
+    @apply font-sans text-xs font-semibold tracking-[0.18em] uppercase;
+  }
+
+  /* Barra de rolagem discreta para slides com conteúdo longo */
+  .slide-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 25%, transparent) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
