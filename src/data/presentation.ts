@@ -58,9 +58,12 @@ export const connectionsIntro = {
 export const closing: ClosingContent = {
   eyebrow: 'Encerramento',
   /** Reflexão final (frase principal, em destaque). */
-  reflection: null,
+  reflection: 'Cada teste protege alguém do outro lado.',
   /** Mensagem sobre aprendizado e evolução. */
-  message: null,
+  message: [
+    'Cheguei sem conhecer o QA e descobri que nenhum trabalho acontece sozinho: do Comercial às Operações, cada área depende da outra para que o medicamento chegue ao paciente.',
+    'Sigo com vontade de aprender, crescer no QA e contribuir com a qualidade de cada entrega.',
+  ].join('\n\n'),
   /** Agradecimento. */
-  thanks: 'Obrigado pela oportunidade.',
+  thanks: 'Obrigado pela oportunidade e por cada conexão.',
 }
