@@ -1,87 +1,140 @@
 /**
  * Atividade 02 — Mapa da empresa.
  *
- * ⚠️ AS ÁREAS ABAIXO SÃO EXEMPLOS ESTRUTURAIS (isExample: true).
- * Elas existem só para demonstrar o funcionamento do mapa e NÃO representam
- * departamentos reais da Funcional. Substitua-as pelas áreas reais.
- * Enquanto houver áreas de exemplo, o mapa exibe um aviso.
+ * Seis diretorias da Funcional que formam a cadeia de entrega das soluções:
+ * Comercial → unidades de negócio (Pharma e Trade, Varejo e Distribuidoras)
+ * → Produtos → Tecnologia → Operações.
  *
- * COMO CADASTRAR UMA ÁREA
- * 1. Copie um dos objetos e altere `id` (único, sem espaços) e `name`.
- * 2. Escolha `color`: 'lime' | 'sand' | 'lilac' | 'sky' | 'mint' | 'plum' | 'tangerine'.
- * 3. Preencha os textos. `null` ou lista vazia [] = "ainda não cadastrado".
- * 4. Em `relatesTo` e `dependsOn`, use os `id` das outras áreas.
- *    "Quais áreas dependem dela" é calculado automaticamente.
- * 5. Remova `isExample: true`.
- * 6. (Opcional) `position: { x: 0–100, y: 0–100 }` fixa o nó no mapa.
+ * As ligações seguem a estrutura do organograma: Produtos (tribos Pharma,
+ * V&D e BF), Tecnologia (times de desenvolvimento Pharma, Varejo e
+ * Distribuição e Benefício Farmácia) e Operações (Operação Pharma, BF e
+ * Fidelize/Trade) atendem às duas unidades de negócio.
  *
- * Se a lista ficar vazia, o mapa mostra um estado vazio com instruções.
+ * COMO EDITAR
+ * - `null` ou lista vazia [] = "ainda não cadastrado".
+ * - `relatesTo`: relação sem direção. `dependsOn`: áreas das quais esta depende.
+ *   "Quais áreas dependem dela" é calculado automaticamente.
+ * - `position`: posição no mapa, de 0 a 100 (x = horizontal, y = vertical).
  */
 import type { CompanyArea } from '../types/company'
 
-/** Modelo de área sem informações, usado pelos exemplos. */
-const emptyInfo = {
-  purpose: null,
-  responsibilities: [],
-  internalClients: [],
-  externalClients: [],
-  businessContribution: null,
-  customerContribution: null,
-} satisfies Partial<CompanyArea>
-
 export const companyAreas: CompanyArea[] = [
   {
-    id: 'area-a',
-    name: 'Área A',
+    id: 'comercial',
+    name: 'Comercial',
     color: 'lime',
-    ...emptyInfo,
-    relatesTo: ['area-f'],
+    purpose:
+      'Levar as soluções da Funcional a novos clientes e ampliar os negócios com quem já é cliente.',
+    responsibilities: [
+      'Prospectar e negociar novos contratos',
+      'Cuidar de contas estratégicas',
+      'Equipes comerciais dedicadas a Pharma, Benefício Farmácia e Sandbox',
+      'Suporte de vendas',
+    ],
+    internalClients: ['Pharma e Trade', 'Varejo e Distribuidoras'],
+    externalClients: ['Indústria farmacêutica', 'Empresas e RHs'],
+    relatesTo: ['pharma-trade', 'varejo-distribuidoras'],
     dependsOn: [],
-    isExample: true,
+    businessContribution: 'Gera novos contratos e receita para a empresa.',
+    customerContribution:
+      'É o primeiro contato do cliente com a Funcional: entende a necessidade e apresenta a solução certa.',
+    position: { x: 9, y: 50 },
   },
   {
-    id: 'area-b',
-    name: 'Área B',
+    id: 'pharma-trade',
+    name: 'Pharma e Trade',
     color: 'lilac',
-    ...emptyInfo,
+    purpose: 'Cuidar do negócio da Funcional com a indústria farmacêutica.',
+    responsibilities: [
+      'Programas para a indústria: PBM, PSP e PSD',
+      'Soluções de pedidos e trade marketing: Fidelize Transfer Order e iPDV',
+      'Informações gerenciais para acompanhar os resultados',
+      'Gestão de projetos (PMO)',
+    ],
+    internalClients: ['Produtos', 'Operações'],
+    externalClients: ['Indústria farmacêutica', 'Pacientes'],
     relatesTo: [],
-    dependsOn: ['area-a'],
-    isExample: true,
+    dependsOn: ['produtos', 'operacoes'],
+    businessContribution: 'Responde pelas soluções para a indústria, um dos pilares do ecossistema da Funcional.',
+    customerContribution:
+      'Ajuda o paciente a ter acesso ao medicamento e ao tratamento, com desconto e suporte.',
+    position: { x: 32, y: 20 },
   },
   {
-    id: 'area-c',
-    name: 'Área C',
-    color: 'sky',
-    ...emptyInfo,
-    relatesTo: ['area-d'],
-    dependsOn: ['area-b'],
-    isExample: true,
-  },
-  {
-    id: 'area-d',
-    name: 'Área D',
-    color: 'mint',
-    ...emptyInfo,
-    relatesTo: [],
-    dependsOn: ['area-a'],
-    isExample: true,
-  },
-  {
-    id: 'area-e',
-    name: 'Área E',
+    id: 'varejo-distribuidoras',
+    name: 'Varejo e Distribuidoras',
     color: 'tangerine',
-    ...emptyInfo,
-    relatesTo: ['area-f'],
-    dependsOn: ['area-c'],
-    isExample: true,
+    purpose:
+      'Cuidar do relacionamento com farmácias e distribuidoras e dos negócios corporativos, como o Benefício Farmácia.',
+    responsibilities: [
+      'Gestão comercial de farmácias e distribuidoras',
+      'Negócios corporativos: Benefício Farmácia',
+      'Soluções para o varejo: Portal Funcional Mais e Convênio Farmácia',
+      'Informações gerenciais e BI',
+    ],
+    internalClients: ['Produtos', 'Operações'],
+    externalClients: ['Farmácias e distribuidoras', 'Empresas e RHs', 'Colaboradores das empresas clientes'],
+    relatesTo: [],
+    dependsOn: ['produtos', 'operacoes'],
+    businessContribution: 'Mantém a rede de farmácias e os contratos com empresas que sustentam o Benefício Farmácia.',
+    customerContribution:
+      'Facilita a compra de medicamentos no balcão da farmácia, com desconto e pagamento em folha.',
+    position: { x: 32, y: 80 },
   },
   {
-    id: 'area-f',
-    name: 'Área F',
-    color: 'plum',
-    ...emptyInfo,
+    id: 'produtos',
+    name: 'Produtos',
+    color: 'sky',
+    purpose: 'Definir o que cada solução deve fazer e priorizar como ela evolui.',
+    responsibilities: [
+      'Organização em tribos: Pharma, Varejo e Distribuição (V&D) e Benefício Farmácia (BF)',
+      'Product Managers definem requisitos e prioridades',
+      'Product Designers cuidam da experiência de uso (UX)',
+      'Validam as entregas antes de chegarem ao cliente',
+    ],
+    internalClients: ['Pharma e Trade', 'Varejo e Distribuidoras', 'Tecnologia'],
+    externalClients: [],
+    relatesTo: ['operacoes'],
+    dependsOn: ['tecnologia'],
+    businessContribution: 'Garante que a empresa construa as soluções certas, na ordem certa.',
+    customerContribution: 'Transforma a necessidade do cliente em funcionalidades simples de usar.',
+    position: { x: 62, y: 20 },
+  },
+  {
+    id: 'tecnologia',
+    name: 'Tecnologia',
+    color: 'mint',
+    purpose: 'Construir e manter as plataformas e os sistemas que sustentam as soluções da Funcional.',
+    responsibilities: [
+      'Desenvolvimento das soluções Pharma, Varejo e Distribuição e Benefício Farmácia',
+      'Produtos de dados e ciência de dados',
+      'Sistemas corporativos',
+      'Segurança, infraestrutura, banco de dados e sustentação',
+    ],
+    internalClients: ['Produtos', 'Operações', 'Demais áreas (sistemas corporativos)'],
+    externalClients: [],
     relatesTo: [],
-    dependsOn: ['area-d'],
-    isExample: true,
+    dependsOn: [],
+    businessContribution: 'Mantém as plataformas que processam as transações da Funcional funcionando com segurança.',
+    customerContribution: 'Garante que portais, aplicativos e sistemas estejam disponíveis e seguros.',
+    position: { x: 90, y: 50 },
+  },
+  {
+    id: 'operacoes',
+    name: 'Operações',
+    color: 'plum',
+    purpose: 'Fazer as soluções funcionarem no dia a dia para os clientes.',
+    responsibilities: [
+      'Operação BF: processos, melhoria contínua, negócios corporativos e atendimento',
+      'Operação Pharma: serviço ao cliente, credenciamento e operação dos programas da indústria',
+      'Operação Fidelize/Trade',
+    ],
+    internalClients: ['Pharma e Trade', 'Varejo e Distribuidoras'],
+    externalClients: ['Indústria farmacêutica', 'Farmácias credenciadas', 'Empresas', 'Pacientes e beneficiários'],
+    relatesTo: [],
+    dependsOn: ['tecnologia'],
+    businessContribution: 'Entrega o que foi vendido e mantém a qualidade do serviço ao longo do contrato.',
+    customerContribution: 'É quem atende o cliente quando ele precisa de ajuda no dia a dia.',
+    position: { x: 62, y: 80 },
   },
 ]
