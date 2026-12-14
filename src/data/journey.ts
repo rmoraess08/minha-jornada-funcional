@@ -52,7 +52,7 @@ export const journey: JourneyContent = {
       title: 'Quem fez diferença',
       guide: 'Pessoas que apoiaram sua trajetória e por quê.',
       body: [
-        'Carolina Mendonça (Treinamento e Desenvolvimento): fez minha integração no primeiro dia, apresentou os programas PBM, PSP e PSD e mostrou que a Funcional vai muito além dos benefícios.',
+        'Carolina Mendonça (Treinamento e Desenvolvimento): fez minha integração no primeiro dia, apresentou os programas PBM, PSP,  PSD e PPG e mostrou que a Funcional vai muito além dos benefícios.',
         'Alan Tomé e Rafael Antunes (Devs do time de Reposição): prepararam minha máquina, me guiaram na instalação dos dumps e dos arquivos do Git e me ensinaram a subir o ambiente local e a acessar a branch de cada teste.',
         'Beatriz Snichelotto (Analista do time de Reposição): me ensinou o processo da squad de ponta a ponta, da análise do ticket à validação com o Product Manager.',
         'Kauan Alves (Aprendiz do Service Desk): entramos no mesmo dia, e ele sempre resolveu meus chamados com agilidade, para que meu trabalho não parasse.',
